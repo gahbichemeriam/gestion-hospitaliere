@@ -1,0 +1,1 @@
+export default function MedecinCalendrier() { return <h1>Calendrier du médecin</h1>; }

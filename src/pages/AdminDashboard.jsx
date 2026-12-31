@@ -1,0 +1,1 @@
+export default function AdminDashboard() { return <h1>Supervision</h1>; }

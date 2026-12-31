@@ -1,0 +1,1 @@
+export default function PatientDashboard() { return <h1>Espace patient</h1>; }
