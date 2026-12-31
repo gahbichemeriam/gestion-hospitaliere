@@ -4,6 +4,6 @@ import { useSelector } from 'react-redux';
 export default function ProtectedRoute({ role, children }) {
   const user = useSelector((state) => state.auth.user);
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role !== role) return <Navigate to="/" replace />;
+  if (role && user.role !== role) return <Navigate to="/" replace />;
   return children;
 }

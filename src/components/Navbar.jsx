@@ -22,6 +22,7 @@ export default function Navbar() {
         {user ? (
           <>
             <NavLink to={`/${user.role}`}>Mon espace</NavLink>
+            <NavLink to="/profil">Profil</NavLink>
             <button onClick={handleLogout}>Déconnexion ({user.nom})</button>
           </>
         ) : (
