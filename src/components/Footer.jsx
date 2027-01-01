@@ -1,3 +1,7 @@
 export default function Footer() {
-  return <footer className="container">Gestion hospitalière</footer>;
+  return (
+    <footer className="site-footer">
+      <p>© {new Date().getFullYear()} Gestion Hospitalière — Tous droits réservés</p>
+    </footer>
+  );
 }

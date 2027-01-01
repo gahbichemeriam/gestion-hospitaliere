@@ -14,16 +14,22 @@ export default function Navbar() {
     navigate('/login');
   };
 
+  const roleLabel = { patient: '🧑‍⚕️ Patient', medecin: '👨‍⚕️ Médecin', admin: '🛡️ Admin' };
+
   return (
     <header className="navbar">
-      <strong>Hôpital</strong>
+      <NavLink to="/" className="navbar-brand" style={{ textDecoration: 'none' }}>
+        🏥 Hôpital
+      </NavLink>
       <nav>
         <NavLink to="/" end>Accueil</NavLink>
         {user ? (
           <>
-            <NavLink to={`/${user.role}`}>Mon espace</NavLink>
+            <NavLink to={`/${user.role}`}>{roleLabel[user.role] || 'Mon espace'}</NavLink>
             <NavLink to="/profil">Profil</NavLink>
-            <button onClick={handleLogout}>Déconnexion ({user.nom})</button>
+            <button className="btn-ghost" onClick={handleLogout}>
+              Déconnexion ({user.nom})
+            </button>
           </>
         ) : (
           <>
@@ -31,7 +37,9 @@ export default function Navbar() {
             <NavLink to="/register">Inscription</NavLink>
           </>
         )}
-        <button onClick={toggleTheme}>{theme === 'light' ? 'Mode sombre' : 'Mode clair'}</button>
+        <button className="btn-ghost" onClick={toggleTheme} title="Changer le thème">
+          {theme === 'light' ? '🌙' : '☀️'}
+        </button>
       </nav>
     </header>
   );
